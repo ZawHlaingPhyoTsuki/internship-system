@@ -4,10 +4,8 @@ from django.views.generic import RedirectView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    
-    # Redirect root URL (/) to the login page
-    path('', RedirectView.as_view(url='/login/', permanent=False)), 
-    
-    # Include accounts URLs
+    path('', RedirectView.as_view(url='/login/', permanent=False)),
     path('', include('accounts.urls')),
+    path('', include('internships.urls')),
+    path('api-auth/', include('rest_framework.urls')),
 ]
